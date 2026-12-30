@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumi &mdash; Descarga oficial para Android</title>
+  <meta name="description" content="Descarga oficial de Lumi para Android (.APK). Seguimiento menstrual y de temperatura basal 100% privado, cifrado y sin internet.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lumi &mdash; Seguimiento menstrual privado para Android">
+  <meta property="og:description" content="Descarga directa (.APK) sin Play Store. 100% offline, sin cuentas y cifrada en tu telefono.">
+  <meta property="og:image" content="https://glixhito.github.io/lumi-app/icon.png">
+  <meta property="og:url" content="https://glixhito.github.io/lumi-app/">
+  <meta name="theme-color" content="#C4687A">
+  <link rel="icon" type="image/png" href="./icon.png">
+  <style>
+    :root {
+      --bg-top: #FDF9F7;
+      --bg-bot: #F5E8EC;
+      --card: #FFFFFF;
+      --ink: #2A1D21;
+      --muted: #6E5860;
+      --rose: #C4687A;
+      --rose-dark: #A85062;
+      --rose-soft: #F9ECEF;
+      --border: #EAD9DE;
+      --ok-bg: #EEF6F1;
+      --ok-fg: #2B6B48;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bot) 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 24px 16px 40px;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 520px; margin: 0 auto; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 30px 24px 26px;
+      box-shadow: 0 18px 45px rgba(84, 38, 49, 0.08);
+    }
+    .hero { text-align: center; }
+    .app-icon {
+      width: 88px;
+      height: 88px;
+      border-radius: 22px;
+      box-shadow: 0 10px 24px rgba(196, 104, 122, 0.24);
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--rose-soft);
+      color: var(--rose-dark);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 28px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 22px;
+    }
+    .btn-download {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      background: linear-gradient(135deg, var(--rose) 0%, var(--rose-dark) 100%);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 700;
+      padding: 16px 20px;
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(168, 80, 98, 0.28);
+      transition: transform 0.12s ease, filter 0.12s ease;
+    }
+    .btn-download:active { transform: scale(0.985); filter: brightness(0.96); }
+    .meta {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn-sec {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #FBF7F8;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-sec:active { background: var(--rose-soft); }
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 24px 0 20px;
+    }
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .pillars {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .pillar {
+      background: #FCF9FA;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+    }
+    .pillar strong { display: block; color: var(--ink); margin-bottom: 2px; }
+    .pillar span { color: var(--muted); }
+    .steps {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+    .steps li {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .num {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--rose-soft);
+      color: var(--rose-dark);
+      font-weight: 700;
+      font-size: 12.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .steps li b { color: var(--ink); }
+    .hash-box {
+      margin-top: 22px;
+      background: var(--ok-bg);
+      color: var(--ok-fg);
+      border-radius: 14px;
+      padding: 11px 13px;
+      font-size: 12px;
+      word-break: break-all;
+    }
+    .hash-box code {
+      display: block;
+      margin-top: 4px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 11px;
+      color: #1F4E35;
+    }
+    footer {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    footer a { color: var(--rose-dark); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <div class="hero">
+        <img class="app-icon" src="./icon.png" alt="Icono de Lumi">
+        <div><span class="badge">Android 8.0+ &middot; Descarga directa &middot; 100 % Offline</span></div>
+        <h1>Lumi</h1>
+        <p class="lead">Seguimiento menstrual y de temperatura basal en calma, sin cuentas, sin anuncios y cifrado solo en tu tel&eacute;fono.</p>
+
+        <a class="btn-download" href="https://github.com/Glixhito/lumi-app/releases/latest/download/Lumi.apk" download="Lumi.apk">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12"></path>
+            <path d="m7 10 5 5 5-5"></path>
+            <path d="M5 21h14"></path>
+          </svg>
+          <span>Descargar para Android (.APK)</span>
+        </a>
+        <p class="meta">Versi&oacute;n 1.0.0 &middot; 8,63 MB &middot; Firmada oficialmente</p>
+
+        <div class="actions">
+          <button type="button" class="btn-sec" id="copyBtn">Copiar enlace</button>
+          <a class="btn-sec" href="https://wa.me/?text=Descarga%20Lumi%20para%20Android%20%28100%25%20privada%20y%20sin%20internet%29%3A%20https%3A%2F%2Fglixhito.github.io%2Flumi-app%2F" target="_blank" rel="noopener">Compartir WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <h2 class="section-title">&iquest;Por qu&eacute; instalar Lumi?</h2>
+      <div class="pillars">
+        <div class="pillar">
+          <strong>Privacidad radical sin conexi&oacute;n</strong>
+          <span>Lumi ni siquiera tiene el permiso de Internet en Android. Tus datos jam&aacute;s salen de tu celular.</span>
+        </div>
+        <div class="pillar">
+          <strong>Doble banda + Temperatura Basal</strong>
+          <span>Combina tu historial con se&ntilde;ales personales y regla t&eacute;rmica 3 sobre 6, sin falsas promesas.</span>
+        </div>
+        <div class="pillar">
+          <strong>Cifrado local autom&aacute;tico</strong>
+          <span>Base de datos protegida con SQLCipher (AES-256) y respaldos cifrados bajo tu control.</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">C&oacute;mo instalarla en 15 segundos</h2>
+      <ol class="steps">
+        <li>
+          <span class="num">1</span>
+          <span>Toca <b>Descargar para Android (.APK)</b>. Si tu navegador pregunta, confirma <b>Descargar de todos modos</b> y luego <b>Abrir</b>.</span>
+        </li>
+        <li>
+          <span class="num">2</span>
+          <span>Si es la primera vez que instalas desde el navegador, activa <b>Permitir desde esta fuente</b>.</span>
+        </li>
+        <li>
+          <span class="num">3</span>
+          <span>Si Google Play Protect muestra un aviso por no venir de Play Store, toca <b>M&aacute;s detalles &rarr; Instalar de todas formas</b>.</span>
+        </li>
+      </ol>
+
+      <div class="hash-box">
+        <strong>Verificaci&oacute;n de integridad SHA-256 (APK firmado):</strong>
+        <code>328b7d9b5ae465b45ec2d2d3dfa599488ce3369122e71816f7da4bf001b40a73</code>
+      </div>
+    </section>
+
+    <footer>
+      Hecha en Colombia &middot; <a href="https://glixhito.github.io/lumi-privacidad/">Pol&iacute;tica de Privacidad</a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("copyBtn");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        var url = window.location.href.split("#")[0];
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () {
+            btn.textContent = "Enlace copiado";
+            setTimeout(function () { btn.textContent = "Copiar enlace"; }, 2400);
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
